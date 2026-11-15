@@ -17,7 +17,7 @@ The canonical, version-controlled source for Birdbrain's long-form publications:
 | --- | --- | --- | --- |
 | [An Independent Kusama: a counter-proposal](content/articles/independent-kusama/) | position paper | 0.2.0 | published |
 | [The Game That Decides Kusama](content/articles/kusama-economic-game/) | research note | 0.1.0 | published |
-| [An independent Kusama on a reduced JAM: the fifth option](content/articles/independent-kusama-fifth-option/) | position paper | 1.0.2 | published |
+| [An independent Kusama on a reduced JAM: the fifth option](content/articles/independent-kusama-fifth-option/) | position paper | 1.0.3 | published |
 
 ### Other
 

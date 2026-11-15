@@ -6,7 +6,7 @@ summary: A fifth Wish for Change beside #671 to #674. It continues the mandate o
 authors:
   - Birdbrain
 published: 2026-10-20
-updated: 2026-10-20
+updated: 2026-11-15
 tags:
   - kusama
   - jam
@@ -17,7 +17,7 @@ tags:
 status: published
 publicationType: position-paper
 series: kusama-future
-edition: 1.0.2
+edition: 1.0.3
 license: CC-BY-4.0
 ---
 # An independent Kusama on a reduced JAM, keeping its validators
@@ -240,7 +240,7 @@ The four options give Kusama's maintenance to the Polkadot Technical Fellowship.
 
 Validators, nominators, parachain teams and JAM client teams are invited to join and carry the work with us. The steward reuses the open Polkadot SDK and JAM software. It maintains Kusama's configuration of that software and does not fork the protocol.
 
-**Where Birdbrain started.** Birdbrain was first put to KSM holders in March 2025, five days after #498 was enacted, as Wish for Change [#506](https://kusama.subsquare.io/referenda/506): "Establish Birdbrain as Kusama's on-chain innovation agency". It asked for a leaderless collective on Kreivo to help coordinate part of the 10 million DOT towards a Kusama that stood as a peer network, under the idea "create chaOS". Its principles were that the collective earns real income, treats any treasury funding as an advance repaid to the treasury, runs on lean governance, has no fixed leaders and shares value openly among its members. It also aimed to be a template other groups could adopt. #506 timed out on 27 March 2025 without a decision deposit, so it was never voted on. We built it anyway. Most of what this paper offers was first set out there: the collective on Kreivo, membership as the way in, and a Kusama that is more than Polkadot's test network.
+**Where Birdbrain started.** Birdbrain was first put to KSM holders in March 2025, five days after #498 was enacted, as Wish for Change [#506](https://kusama.subsquare.io/referenda/506): "Establish Birdbrain as Kusama's on-chain innovation agency". It asked for a leaderless collective on Kreivo to help coordinate part of the 10 million DOT towards a Kusama that stood as a peer network, under the idea "create chaOS". Its principles were that the collective earns real income, treats any treasury funding as an advance repaid to the treasury, runs on lean governance, has no fixed leaders and shares value openly among its members. It also aimed to be a template other groups could adopt. No KSM voted Aye on #506, and it timed out on 27 March 2025 without a decision deposit, so it never reached a decision. We built it anyway. Most of what this paper offers was first set out there: the collective on Kreivo, membership as the way in, and a Kusama that is more than Polkadot's test network.
 
 **Who we are.** [Birdbrain](https://birdbrain.wtf) is the open-source lab of [Decent Partners](https://www.decent.partners), and a collective on Kreivo (community 1786). Since January 2026 we have built in public, on Kusama mainnet:
 
