@@ -1,0 +1,548 @@
+% People as Weights: Birdbrain Working Paper No. 1
+% Build: bash build.sh   (lualatex + bibtex)
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Fonts and language ----------
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Inter}[
+  Path = /usr/local/share/fonts/inter-ttf/,
+  Extension = .ttf,
+  UprightFont = *-Regular,
+  BoldFont = *-Medium,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-MediumItalic]
+\usepackage[british]{babel}
+\usepackage{microtype}
+\frenchspacing
+
+% ---------- Page ----------
+\usepackage[a4paper,margin=22mm]{geometry}
+\linespread{1.0}
+\setlength{\parskip}{0pt}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{222831}
+\definecolor{muted}{HTML}{69717B}
+\definecolor{rule}{HTML}{D5DAE0}
+\color{ink}
+
+% ---------- Headings (roman, never italic) ----------
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\paragraph}[runin]{\sffamily\small\bfseries}{}{}{}[.]
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex}{0.8ex}
+\titlespacing*{\paragraph}{0pt}{1.2ex}{0.6em}
+
+% ---------- Lists, tables, figures ----------
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.6em}
+\usepackage{booktabs,tabularx,array}
+\renewcommand{\arraystretch}{1.25}
+\usepackage[font={small},labelfont={sf,bf},labelsep=period]{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+% ---------- References ----------
+\usepackage[round,authoryear]{natbib}
+\setlength{\bibsep}{3pt}
+\renewcommand{\bibfont}{\small}
+
+\pagestyle{plain}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={People as Weights: An Open, Routed Collective Intelligence for Distributed Networks},
+  pdfauthor={Birdbrain},
+  pdfsubject={Birdbrain Working Paper No. 1},
+  pdfkeywords={collective intelligence, mixture of experts, governance, reputation, routing, distributed networks}}
+
+\begin{document}
+
+\title{People as Weights\\[0.4em]\large An open, routed collective intelligence for distributed networks}
+\author{Birdbrain}
+\date{26 November 2026\\[0.3em]\small Working Paper No. 1 · Draft for discussion}
+\maketitle
+
+\begin{abstract}
+A group that works together for long enough accumulates something none of its
+members holds alone: shared context about what has been tried, who knows what,
+and which judgements held up. Most of that context is lost, and the decisions
+that depend on it drift towards whoever happens to be in the room. Large
+language models offer a different picture of how accumulated context becomes
+intelligence. Past material is compressed into weights, and in a
+mixture-of-experts model a router activates only the small part of the network
+suited to the question at hand. We propose a human version of that architecture
+for distributed networks. A collective keeps an open, attested record of its
+members' work. A published routing function reads each question against that
+record and decides who is asked first and how much each member's judgement
+counts on that question. The weights are the people themselves, who can still
+reason, refuse and change their minds. This paper outlines that research
+direction: the thesis, the rules any weighting must obey before it governs
+anything, the failure modes we expect, and a staged path that starts with one
+member, one vote and admits a weighting rule only after it has beaten
+hand-picking in the open.
+
+\vspace{2mm}
+\noindent{\sffamily\bfseries Keywords.}\enspace
+collective intelligence; mixture of experts; governance; reputation; routing;
+distributed networks
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+Public networks have solved, to a remarkable degree, the problem of agreeing on
+a shared ledger without a central authority. They have not solved the problem of
+deciding well. Which software should run, which proposals deserve money, which
+risks are real and which are noise: these questions are settled, in practice, by
+an informal and largely invisible social process. \citet{wood2022} puts the
+consequence plainly: avoiding any formal organisational model ``tends to lead to
+an effective power-structure which is opaque and centralised''.
+
+The usual remedies pull in two directions. Token-weighted voting is formal and
+open, but it weights judgement by holdings rather than by knowledge. Expert
+bodies weight judgement by knowledge, but they tend to compress a person's
+standing into a single rank on a single ladder, and they tend to cover one
+discipline. Neither captures what a working group actually knows, which is
+distributed, multidimensional and constantly changing.
+
+This paper starts from a different observation. Large language models turn
+accumulated context into judgement by compressing what they have read into
+parameters, called weights. In a sparse mixture-of-experts model, a learned
+router sends each input to the few sub-networks most suited to it, so that the
+whole is far more capable than any part while only a fraction of it is active
+at once \citep{jacobs1991,shazeer2017,fedus2022}. A distributed network of
+people already has the raw material for the same architecture: members with
+distinct, deep context. What it lacks is a shared memory that keeps that
+context legible, and a router that is open to inspection.
+
+Our thesis is that a collective can be built so that \emph{its members are the
+weights}. Context accumulates in an open record of attested work. A public
+routing function reads each new question against that record. The people whose
+record fits the question are asked first, and their judgement counts for more
+on that question, and on that question only. Each decision, and what followed
+from it, is written back into the record. Half in jest, we call the result a
+human language model.
+
+This is a research direction, not a specification. Birdbrain is an open-source
+lab working to reveal and empower the collective intelligence held in
+distributed networks, running its experiments on Kusama, a public blockchain
+network built as a proving ground for early ideas. What follows sets out the
+thesis, how a router works in outline, the constraints any weighting must obey
+before it governs anything, the failure modes we expect, and the open questions
+we intend to test in public before adopting live weights.
+
+% =====================================================================
+\section{Background}
+
+\subsection{Collective intelligence}
+
+The idea that a group can know more than its members is old. \citet{hayek1945}
+argued that the knowledge relevant to economic decisions ``never exists in
+concentrated or integrated form'' but is dispersed among many people, each
+holding particular knowledge of circumstances, and that the central problem is
+how to make use of it. \citet{levy1997} described collective intelligence as
+``a form of universally distributed intelligence, constantly enhanced,
+coordinated in real time''. Empirically, \citet{woolley2010} found that groups
+show a general collective intelligence factor that predicts performance across
+varied tasks and is only weakly correlated with the average or maximum
+intelligence of members; it was associated instead with how evenly members took
+turns and with their social sensitivity. \citet{hong2004} showed in a formal
+model that a diverse group of problem solvers can outperform a group of the
+individually best. \citet{malone2018} extends these findings to groups of people
+and machines working together.
+
+Two lessons carry through. The structure of a group, meaning who is heard, when,
+and on what, matters as much as the ability of its members. And diversity of
+perspective is an asset only if the structure lets it reach the decision.
+
+\subsection{Weights and routing in machine models}
+
+A neural network's weights are the numbers adjusted during training. After
+training they are fixed: they encode what the model absorbed, they cannot be
+asked where a particular belief came from, and they do not update on new events.
+The mixture-of-experts architecture adds a further idea. \citet{jacobs1991}
+proposed a system of separate expert networks with a gating network that learns
+which expert to trust for which input. \citet{shazeer2017} made the gate sparse,
+activating only a few experts per input, which allowed models with vastly more
+parameters at modest cost; \citet{fedus2022} simplified routing to a single
+expert per input. These systems need auxiliary mechanisms to stop the router
+sending everything to the same few experts, a problem we meet again among people
+in Section~\ref{sec:failure}.
+
+\subsection{Governing expertise in open networks}
+
+Three families of mechanism are relevant. \emph{Ranked membership}, of which the
+Polkadot Fellowship is the most developed instance on a public network, gives
+each member a rank, ``a scalar value in which the Fellowship approximates the
+individual's level of relevant expertise, talent and potential for contribution''
+\citep{wood2022}. Votes are weighted by rank through a fixed function, so a
+member's weight is the same on every question. The Fellowship is explicitly
+scoped to the core protocol's engineering, and it describes itself as ``intended
+to be only the first of its kind''. \emph{Liquid democracy} lets each voter
+delegate, issue by issue, to someone they trust \citep{blum2016}; it makes weight
+topical, but it computes weight from social trust rather than from a record of
+work. \emph{Reputation systems} compute standing from the history of interactions
+\citep{resnick2000}; EigenTrust \citep{kamvar2003} and PageRank \citep{page1999}
+show how a public, recomputable algorithm over a graph of attestations can assign
+standing that is hard for an isolated group of fake identities to inflate.
+
+Our proposal borrows from all three. It keeps the Fellowship's insistence that
+the rules be formal and public, liquid democracy's insistence that weight be
+topical, and the reputation literature's insistence that standing come from a
+recomputable graph rather than from self-description.
+
+% =====================================================================
+\section{The thesis: people as weights}
+\label{sec:thesis}
+
+\subsection{The correspondence}
+
+Table~\ref{tab:analogy} sets out the correspondence between a sparse machine
+model and the collective we propose.
+
+\begin{table}[h]
+\centering\small
+\caption{Correspondence between a sparse machine model and a routed collective.}
+\label{tab:analogy}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & \sffamily Machine model & \sffamily Routed collective \\
+\midrule
+Memory & Training data, compressed and discarded & An open record of attested work, kept and readable \\
+Weights & Fixed numbers inside a matrix & Members, whose judgement keeps changing \\
+Expert & A sub-network & A person, or a small group, with fitting context \\
+Router & A learned gate, opaque & A published function anyone can rerun \\
+Inference & A forward pass & A review, a task, a vote \\
+Update & Retraining, occasionally & Every outcome, written back with credit attached \\
+Accountability & None & Each weight traceable to the records behind it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Where the analogy stops}
+
+The analogy is useful because of where it breaks. Machine weights are frozen;
+ours are alive. A member routed to a question brings judgement formed since the
+record was last written, knowledge from outside the collective, and the ability
+to say that the question itself is wrong. Machine weights cannot cite their
+sources; in our design every weight is a function of named records that can be
+inspected and disputed. And a machine router optimises a loss chosen by whoever
+trains it, whereas ours is governed by the members it routes.
+
+The machine has a place in this design, but underneath rather than on top.
+Software indexes the record, surfaces prior context, computes the routing and
+keeps the books. It does not vote and it does not sign off work.
+
+\subsection{Context belongs to the person}
+
+Much of what makes a person's judgement valuable is private: notes, drafts,
+conversations, experience gained elsewhere. We take the view that this context
+should live with the person, on infrastructure they control, and that a
+collective should hold only what each person chooses to grant it, by a signed
+and revocable grant. The collective's record is therefore the overlap its
+members have agreed to share. This matters for privacy, and it also matters for
+quality: a router that can see only what people have chosen to make legible
+cannot quietly build a profile of them that they have not seen.
+
+\subsection{The loop}
+
+Figure~\ref{fig:loop} shows the cycle the thesis depends on.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=9mm and 14mm,
+  box/.style={draw=rule, line width=0.6pt, rounded corners=2pt, fill=white,
+              minimum width=31mm, minimum height=11mm, align=center,
+              font=\sffamily\footnotesize, text=ink},
+  arr/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=muted}]
+  \node[box] (record) {Shared record\\[-1pt]{\scriptsize\color{muted}attested work, granted context}};
+  \node[box, right=of record] (router) {Public router\\[-1pt]{\scriptsize\color{muted}relevance and weights}};
+  \node[box, below=of router] (people) {People\\[-1pt]{\scriptsize\color{muted}live judgement}};
+  \node[box, below=of record] (attr) {Attribution\\[-1pt]{\scriptsize\color{muted}outcome, credit, dissent}};
+  \node[box, left=10mm of record, minimum width=22mm] (q) {Question\\[-1pt]{\scriptsize\color{muted}task, review, spend}};
+  \draw[arr] (q) -- (record);
+  \draw[arr] (record) -- (router);
+  \draw[arr] (router) -- node[right, font=\sffamily\scriptsize, text=muted]{routes} (people);
+  \draw[arr] (people) -- node[below, font=\sffamily\scriptsize, text=muted]{decide} (attr);
+  \draw[arr] (attr) -- node[left, font=\sffamily\scriptsize, text=muted]{writes back} (record);
+\end{tikzpicture}
+\caption{The loop. A question is read against the shared record; the router
+decides who is asked and with what weight; people decide; the outcome and its
+credit are written back, so the next routing is better informed.}
+\label{fig:loop}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Context accumulates in the open.} People join by taking part.
+        Attendance, reviews, sign-offs, tasks, research and submissions leave a
+        signed trace against the person who did them.
+  \item \textbf{The record keeps its shape.} A member is not reduced to a score.
+        The record keeps which domains they worked in, what they reviewed, where
+        they dissented and which outcomes held up later.
+  \item \textbf{A public router reads the question.} For each task, review,
+        proposal or spend, a published function compares what the question
+        needs with the record, and returns who should be asked first and how
+        much each member's judgement counts on this question.
+  \item \textbf{People decide.} The routed members bring live judgement and
+        accountability; the machinery only proposes the routing.
+  \item \textbf{Every decision trains the next.} The review, the vote, the
+        dissent and what actually happened afterwards are written back with
+        credit attached, so the collective learns who spotted the flaw early and
+        where its blind spots lie.
+\end{enumerate}
+
+Because routing is per question, the collective can grow without a committee
+deciding who is senior. Adding members makes the routing finer rather than the
+hierarchy taller.
+
+% =====================================================================
+\section{How a router works, in outline}
+\label{sec:outline}
+
+We do not fix a formula in this paper. Which mathematical form performs best is
+something to find out against real decisions, not to guess in advance. Even so,
+the shape of the machinery is simple enough to state in plain terms.
+
+\paragraph{An attested, fading record}
+Each recorded contribution is tied to the member who did it, the time it was
+done, the areas of work it touches, and the other members who signed it off or
+used it. Unattested work counts for nothing, and repeated sign-offs carry
+diminishing returns so that no single piece of work can dominate a profile.
+Older work fades over time unless renewed by recent work, so that each member's
+standing is a living profile across domains rather than a single lifetime score.
+
+\paragraph{Question-specific routing with exploration}
+When a task, review or proposal arrives, it is described by the areas of work
+it calls for. A public function matches that description against members'
+records and invites the closest matches first. Alongside them, it invites a
+small random draw of members from outside that top group. That draw is
+deliberate: in reinforcement learning it is the exploration term
+\citep{sutton2018}, and in a human collective it is what lets newcomers build a
+record and stops the same few people from seeing every question.
+
+\paragraph{Bounded decision weights}
+Where a question goes to a vote, each member's relevance to that question sets
+a relative weight, clipped between a public floor and a public ceiling. The
+same person may weigh heavily on a smart-contract review and lightly on a
+translation, and no one is reduced to zero or allowed to carry a vote alone.
+Unlike cumulative rank voting, where a member casts a single fixed weight on
+every question regardless of what is being decided \citep{wood2022}, weight
+here belongs to the pairing of person and question.
+
+% =====================================================================
+\section{Six constraints before weights govern anything}
+\label{sec:constraints}
+
+A weighting scheme that is careless becomes an oligarchy with a spreadsheet.
+Whatever form the routing function takes, it must satisfy six constraints
+before it routes paid work or weights a single vote.
+
+\begin{enumerate}
+  \item \textbf{Recomputable.} The function, its inputs and every member's
+        resulting weights are published before a vote opens, so anyone can
+        rerun the calculation from the public record and obtain the same
+        numbers.
+  \item \textbf{Floor and ceiling.} Every member carries at least a public
+        minimum weight and no member carries more than a public maximum, so
+        nobody is silenced and no single person, or small group, can decide
+        alone.
+  \item \textbf{Perishable.} Context fades unless renewed by recent work, so
+        that arriving early confers no permanent advantage.
+  \item \textbf{Attested.} Self-reported activity counts for nothing. Work
+        enters the calculation only once other members have signed it off or
+        used it, which also blunts the gain from running many identities, since
+        each must earn attestations from others \citep{douceur2002}.
+  \item \textbf{Not self-governing.} Changes to the parameters, the domain list
+        or the function itself are decided one member, one vote, never by the
+        current weights. Otherwise whoever the function favours can vote to be
+        favoured further, the dynamic \citet{michels1915} called the iron law
+        of oligarchy.
+  \item \textbf{Contestable and consensual.} Any member can see exactly which
+        records produced their weight on a given question, challenge an error,
+        and withdraw their own granted material from future calculations.
+\end{enumerate}
+
+These constraints echo design principles that \citet{ostrom1990} found in
+long-lived commons: rules made by those they govern, monitoring that is visible,
+and accessible means of resolving disputes.
+
+% =====================================================================
+\section{Failure modes}
+\label{sec:failure}
+
+Five ways this design can go wrong are clear before we write a line of routing
+code.
+
+\paragraph{Gaming the record}
+When a measure becomes a target it ceases to be a good measure, in Strathern's
+generalisation of Goodhart's observation \citep{strathern1997}. Once weight
+moves money or standing, people will optimise for weight. Attestation and decay
+raise the cost, but attestation can itself be traded. Rings of mutual sign-off
+are the obvious attack; graph methods in the EigenTrust family discount trust
+that circulates only within a closed group \citep{kamvar2003}, and we expect to
+need something similar.
+
+\paragraph{Narrowing}
+A router that always picks the most relevant few will, over time, route to the
+same people, who then accumulate more record and are routed to more often. The
+collective's thinking narrows to theirs. Mixture-of-experts models face the same
+collapse and correct it with load-balancing terms \citep{shazeer2017}. The
+exploration draw and the weight ceiling are the human equivalents, and the
+evidence that diverse groups decide better \citep{hong2004,woolley2010} is the
+reason to keep them generous.
+
+\paragraph{Legibility}
+Whatever the record can see will be rewarded and whatever it cannot will be
+neglected. \citet{scott1998} documents how schemes that make complex social
+systems legible to an administrator tend to destroy the informal knowledge that
+kept those systems working. Some of the most valuable contributions to a group,
+such as a well-timed question or a quiet correction, are hard to record. A
+collective must expect its record to be incomplete and must leave room for
+judgement the record cannot justify.
+
+\paragraph{Surveillance}
+A detailed record of who did what is also a detailed profile. The grant model of
+Section~\ref{sec:thesis} limits the record to what members choose to share, and
+the contestability constraint lets them see and withdraw it. Neither removes the
+risk entirely.
+
+\paragraph{The cold start}
+Weights learned from a few dozen people and a few months of history are mostly
+noise. Any rule fitted to that history will overfit it. This is the main reason
+for the staged path below.
+
+% =====================================================================
+\section{From equal votes to live weights}
+\label{sec:bootstrap}
+
+A thin record cannot support weights, so a collective begins without them and
+earns them in three stages, each announced when it happens and with its reason.
+
+\begin{description}[leftmargin=0pt, font=\sffamily\small\bfseries]
+  \item[Equal votes.] While the record is thin, every member's vote counts the
+        same. Reviewers are chosen by hand and the reasons for each choice are
+        published. Equal voting is the starting line, not the design.
+  \item[Shadow weights.] Candidate routing and weighting rules run in public
+        alongside equal-vote decisions without deciding anything. For each
+        decision we compare whom the rule would have asked with whom people
+        chose, how a weighted vote would have landed, and, later, which
+        judgements held up. Hand-picked choices with their published reasons are
+        the labelled examples a rule must learn to match or beat.
+  \item[Live weights.] A rule decides only after it has outperformed
+        hand-picking in the open over a stated period, by criteria fixed in
+        advance. Adopting it, and any later change to it, is decided one member,
+        one vote.
+\end{description}
+
+Authority moves in parallel: from an operator who carries out the members'
+decisions, to a trusted group, to the collective's own governance. Wherever a
+collective spends money provided by a wider network, that network remains
+sovereign over it, able to add to it, end it and recover what is unspent.
+When the collective pays for research, it pays a flat amount for the time,
+never tied to what the work concludes, and it names any payee who also votes on
+the decision the work informs. Every experiment is labelled as one: what it
+tests, what would count as failure, and what happened.
+
+% =====================================================================
+\section{Relation to ranked membership}
+
+We regard the Polkadot Fellowship as the closest prior work and as an
+invitation rather than a rival. Its manifesto identifies the problem we start
+from, insists that the answer be formal and public, and anticipates further
+organisations of the same kind for other disciplines \citep{wood2022}.
+Table~\ref{tab:compare} summarises where our design differs.
+
+\begin{table}[h]
+\centering\small
+\caption{Ranked membership and routed weighting compared.}
+\label{tab:compare}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & \sffamily Ranked membership & \sffamily Routed weighting \\
+\midrule
+Unit of standing & One rank per person & A context profile per person \\
+Weight on a vote & Fixed function of rank & Computed per question \\
+Scope & One discipline & Any domain the record describes \\
+Advancement & Promotion by peers of higher rank & Attested work, with decay \\
+Durability & Highest ranks largely permanent & No permanent standing \\
+Weighting rule & A fixed series over rank & Chosen and changed by equal vote \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A single ladder suits a single discipline with a settled body of knowledge,
+such as a protocol runtime. A distributed network also needs people who can read
+a contract, cost infrastructure, translate a proposal, run a meeting, model an
+economy or tell the room its framing is wrong. Those capabilities do not sit on
+one ladder, and compressing them into one grade discards the very context that
+makes a person useful. The two approaches can also coexist: a ranked body can be
+one of the domains a routed collective reads, and a routed collective can route
+a question to a ranked body.
+
+% =====================================================================
+\section{Research agenda}
+
+This paper marks the start of a research programme rather than its end. Six
+open questions set the work ahead.
+
+\begin{enumerate}
+  \item \textbf{Domains.} Who defines the areas of work the record tracks, how
+        they evolve, and whether they can be learned from the record without
+        becoming opaque.
+  \item \textbf{Question descriptions.} Who describes what a new question calls
+        for, and how to stop the author of a proposal from phrasing it so that
+        the router sends it to friends.
+  \item \textbf{Outcomes.} How to score whether a judgement held up when the
+        outcome arrives months later, or never arrives unambiguously.
+  \item \textbf{Attestation independence.} How to tell that attesters are
+        genuinely independent of an author without introducing a central
+        identity authority.
+  \item \textbf{Leaving.} How a member takes their record with them to another
+        collective, and whether standing earned in one collective should count
+        in another.
+  \item \textbf{Payment.} Whether, and how, routed work should be paid without
+        turning the record into a wage ledger that invites the gaming of
+        Section~\ref{sec:failure}.
+\end{enumerate}
+
+% =====================================================================
+\section{Conclusion}
+
+Accumulated context is the raw material of intelligence, in machines and in
+groups. Machine models turn it into frozen weights behind an opaque router.
+Groups mostly lose it. We propose a third path: keep the context in an open,
+attested record; route questions with a public function; and let the weights be
+people, who stay alive to the world, can be asked why, and can refuse. Whether
+this works is an empirical question, and we intend to answer it in public, one
+labelled experiment at a time, beginning with equal votes and admitting no
+weight that its members cannot recompute.
+
+\vspace{4mm}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{1mm}
+
+{\small
+\noindent{\sffamily\bfseries Commitments.}\enspace
+We hold ourselves to five rules. Say what is built and what is not, and keep the
+two apart. Point every claim about the network at something that can be checked.
+Run any weighting rule in shadow before it decides anything, and never use a
+weight nobody can recompute. Keep the door open: anyone can join by taking part,
+and the aim is that anyone can leave with their own record. Report what did not
+work as plainly as what did.
+
+\vspace{2mm}
+\noindent{\sffamily\bfseries Status.}\enspace
+This is a working paper and will be revised as the experiments report. At the
+time of writing no routing or weighting function is in use; decisions are taken
+one member, one vote. The source of this paper is open, and corrections and
+objections are welcome as issues or pull requests.
+}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

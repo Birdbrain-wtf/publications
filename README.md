@@ -19,6 +19,12 @@ The canonical, version-controlled source for Birdbrain's long-form publications:
 | [The Game That Decides Kusama](content/articles/kusama-economic-game/) | research note | 0.1.0 | published |
 | [An independent Kusama on a reduced JAM: the fifth option](content/articles/independent-kusama-fifth-option/) | position paper | 1.0.3 | published |
 
+### Working papers
+
+| Paper | Type | Edition | Status |
+| --- | --- | --- | --- |
+| [People as Weights](content/articles/people-as-weights/) | working paper | 0.1.0 | draft |
+
 ### Other
 
 | Paper | Type | Edition | Status |
