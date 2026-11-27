@@ -23,7 +23,7 @@ The canonical, version-controlled source for Birdbrain's long-form publications:
 
 | Paper | Type | Edition | Status |
 | --- | --- | --- | --- |
-| [People as Weights](content/articles/people-as-weights/) | working paper | 0.1.0 | draft |
+| [A Creative Conspiracy](content/articles/a-creative-conspiracy/) | working paper | 0.2.0 | draft |
 
 ### Other
 
@@ -37,6 +37,7 @@ The canonical, version-controlled source for Birdbrain's long-form publications:
 | Old path | Now |
 | --- | --- |
 | [seeds-a-chain-with-one-job](content/articles/seeds-a-chain-with-one-job/) | [Seeds: Protocol Specification](content/articles/seeds-protocol-specification/), from 3.1.0. The 3.0.0 tag keeps the old name. |
+| [people-as-weights](content/articles/people-as-weights/) | [A Creative Conspiracy](content/articles/a-creative-conspiracy/), from 0.2.0. The 0.1.0 tag keeps the old name. |
 
 Papers are grouped by the `series` field in their front matter, not by folder, so a paper's path never changes when a series grows. A moved paper keeps a stub at its old path with `status: moved`.
 

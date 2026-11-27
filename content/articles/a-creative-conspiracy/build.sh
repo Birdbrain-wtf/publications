@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Build people-as-weights.pdf with LuaLaTeX + BibTeX.
+# Build a-creative-conspiracy.pdf with LuaLaTeX + BibTeX.
 set -euo pipefail
 cd "$(dirname "$0")"
-name=people-as-weights
+name=a-creative-conspiracy
 lualatex -interaction=nonstopmode -halt-on-error "$name.tex" >/dev/null
 bibtex "$name" >/dev/null
 lualatex -interaction=nonstopmode -halt-on-error "$name.tex" >/dev/null
